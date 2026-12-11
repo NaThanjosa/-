@@ -1,0 +1,486 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= DYNAMIC THEME VARIABLES ================= */
+:root,
+[data-theme='obsidian-gold'] {
+  --bg-main: #09090b;
+  --bg-surface: #121216;
+  --bg-elevated: #18181e;
+  --accent: #fbbf24;
+  --accent-bright: #fde68a;
+  --accent-on: #09090b;
+  --accent-rgb: 251, 191, 36;
+  --cta-from: #e11d48;
+  --cta-to: #f59e0b;
+  --cta-glow: rgba(225, 29, 72, 0.38);
+  --badge-discount: #e11d48;
+  --hero-glow-1: rgba(245, 158, 11, 0.17);
+  --hero-glow-2: rgba(225, 29, 72, 0.18);
+  --orb-1: rgba(245, 158, 11, 0.16);
+  --orb-2: rgba(225, 29, 72, 0.16);
+}
+
+[data-theme='cyber-cyan'] {
+  --bg-main: #060a14;
+  --bg-surface: #0f172a;
+  --bg-elevated: #162038;
+  --accent: #00d4ff;
+  --accent-bright: #7dd3fc;
+  --accent-on: #060a14;
+  --accent-rgb: 0, 212, 255;
+  --cta-from: #ec4899;
+  --cta-to: #06b6d4;
+  --cta-glow: rgba(236, 72, 153, 0.38);
+  --badge-discount: #ec4899;
+  --hero-glow-1: rgba(0, 212, 255, 0.2);
+  --hero-glow-2: rgba(139, 92, 246, 0.22);
+  --orb-1: rgba(0, 212, 255, 0.16);
+  --orb-2: rgba(236, 72, 153, 0.16);
+}
+
+[data-theme='emerald-matrix'] {
+  --bg-main: #050c0a;
+  --bg-surface: #0c1714;
+  --bg-elevated: #12221d;
+  --accent: #10b981;
+  --accent-bright: #6ee7b7;
+  --accent-on: #04120d;
+  --accent-rgb: 16, 185, 129;
+  --cta-from: #059669;
+  --cta-to: #84cc16;
+  --cta-glow: rgba(16, 185, 129, 0.38);
+  --badge-discount: #84cc16;
+  --hero-glow-1: rgba(16, 185, 129, 0.2);
+  --hero-glow-2: rgba(132, 204, 22, 0.15);
+  --orb-1: rgba(16, 185, 129, 0.17);
+  --orb-2: rgba(132, 204, 22, 0.14);
+}
+
+[data-theme='royal-violet'] {
+  --bg-main: #0a0614;
+  --bg-surface: #140f24;
+  --bg-elevated: #1c1533;
+  --accent: #c084fc;
+  --accent-bright: #e9d5ff;
+  --accent-on: #0a0614;
+  --accent-rgb: 192, 132, 252;
+  --cta-from: #7c3aed;
+  --cta-to: #ec4899;
+  --cta-glow: rgba(124, 58, 237, 0.42);
+  --badge-discount: #ec4899;
+  --hero-glow-1: rgba(168, 85, 247, 0.22);
+  --hero-glow-2: rgba(236, 72, 153, 0.18);
+  --orb-1: rgba(168, 85, 247, 0.18);
+  --orb-2: rgba(236, 72, 153, 0.16);
+}
+
+[data-theme='crimson-inferno'] {
+  --bg-main: #0d0607;
+  --bg-surface: #180c0f;
+  --bg-elevated: #221115;
+  --accent: #fb7185;
+  --accent-bright: #fecdd3;
+  --accent-on: #0d0607;
+  --accent-rgb: 251, 113, 133;
+  --cta-from: #dc2626;
+  --cta-to: #f97316;
+  --cta-glow: rgba(220, 38, 38, 0.42);
+  --badge-discount: #dc2626;
+  --hero-glow-1: rgba(244, 63, 94, 0.22);
+  --hero-glow-2: rgba(249, 115, 22, 0.18);
+  --orb-1: rgba(244, 63, 94, 0.18);
+  --orb-2: rgba(249, 115, 22, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: #f4f4f5;
+    font-family: 'Prompt', 'Inter', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-slide-content,
+  .animate-ken-burns,
+  .animate-float-slow,
+  .animate-ambient-pulse,
+  .logo-luxury-frame::before,
+  .logo-luxury-inner::after,
+  .brand-text-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Theme utility classes */
+.theme-bg {
+  background-color: var(--bg-main);
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+}
+
+.theme-elevated {
+  background-color: var(--bg-elevated);
+}
+
+.theme-accent-text {
+  color: var(--accent);
+}
+
+.theme-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.35);
+}
+
+.theme-accent-soft {
+  background-color: rgba(var(--accent-rgb), 0.13);
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.32);
+}
+
+.theme-cta {
+  background: linear-gradient(90deg, var(--cta-from), var(--cta-to));
+  color: #ffffff;
+  box-shadow: 0 6px 22px var(--cta-glow);
+}
+
+.theme-discount-badge {
+  background-color: var(--badge-discount);
+  color: #ffffff;
+}
+
+.theme-card-hover {
+  transition: all 0.3s ease;
+}
+
+.theme-card-hover:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 16px 42px rgba(var(--accent-rgb), 0.16);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Tactical Grid Hero Background synced with active theme */
+.wanted-hero-bg {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 55% 65% at 80% 10%, var(--hero-glow-1), transparent 65%),
+    radial-gradient(ellipse 55% 70% at 15% 85%, var(--hero-glow-2), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  transition: background-color 0.35s ease;
+}
+
+/* ================= PREMIUM MOTION SYSTEM ================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sliderProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-content {
+  animation: slideContentIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ken-burns {
+  animation: kenBurns 6s ease-out forwards;
+}
+
+.animate-slider-progress {
+  transform-origin: left center;
+  animation: sliderProgress 4.5s linear forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 7s ease-in-out infinite;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 0.2s ease-out both;
+}
+
+/* Luxury Metallic Shimmer Sweep on Buttons & Cards */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -85%;
+  z-index: 15;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .card-shine::before {
+  left: 135%;
+}
+
+/* ================= LUXURY LOGO LIGHT EFFECTS ================= */
+
+@keyframes logoBorderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoGlossSweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 1;
+  }
+  50%,
+  100% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes brandTextFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.logo-luxury-frame {
+  position: relative;
+  padding: 2px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  box-shadow:
+    0 0 18px rgba(var(--accent-rgb), 0.28),
+    0 0 32px var(--cta-glow);
+}
+
+.logo-luxury-frame::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--accent-bright) 55deg,
+    var(--accent) 110deg,
+    var(--cta-from) 165deg,
+    transparent 230deg,
+    var(--accent) 310deg,
+    transparent 360deg
+  );
+  animation: logoBorderSpin 4.2s linear infinite;
+}
+
+.logo-luxury-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--bg-main);
+}
+
+.logo-luxury-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    rgba(var(--accent-rgb), 0.35),
+    transparent
+  );
+  animation: logoGlossSweep 3.6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+.brand-text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--accent-bright),
+    var(--accent),
+    var(--cta-from),
+    var(--accent),
+    var(--accent-bright)
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brandTextFlow 4s ease-in-out infinite;
+}
