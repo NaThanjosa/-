@@ -70,7 +70,7 @@ export default function AdminLogin() {
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="admin"
+                placeholder="ชื่อผู้ใช้แอดมิน"
                 className="w-full rounded-xl border border-white/10 bg-[#09090B] py-2.5 pl-10 pr-4 text-sm text-white outline-none transition focus:border-amber-400/60"
               />
             </div>

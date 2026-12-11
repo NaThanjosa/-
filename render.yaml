@@ -11,9 +11,9 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_DEFAULT_USERNAME
-        value: admin
+        value: admon123
       - key: ADMIN_DEFAULT_PASSWORD
-        value: admin1234
+        value: admin456
       - key: DATABASE_URL
         sync: false
       - key: SUPABASE_URL
