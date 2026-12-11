@@ -8,7 +8,7 @@ export default function AdminLogin() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [logoUrl, setLogoUrl] = useState('/logo.jpg');
+  const [logoUrl, setLogoUrl] = useState('/logo.jpg?v=2');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -17,7 +17,8 @@ export default function AdminLogin() {
       .getStorefront()
       .then((data) => {
         if (data.settings?.logo_url) {
-          setLogoUrl(resolveImageUrl(data.settings.logo_url));
+          const resolved = resolveImageUrl(data.settings.logo_url);
+          setLogoUrl(resolved === '/logo.jpg' ? '/logo.jpg?v=2' : resolved);
         }
       })
       .catch(() => {});
@@ -117,7 +118,7 @@ export default function AdminLogin() {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>กลับไปหน้าร้าน</span>
           </Link>
-          <span className="text-zinc-500">ค่าเริ่มต้น: admin / admin1234</span>
+          <span className="text-zinc-500">เฉพาะผู้ดูแลระบบ</span>
         </div>
       </div>
     </div>

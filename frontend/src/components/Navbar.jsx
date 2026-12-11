@@ -12,7 +12,8 @@ export default function Navbar({ settings }) {
 
   const primaryName = settings.shop_name_primary || 'WAnTeD';
   const accentName = settings.shop_name_accent || 'SHOP';
-  const logoSrc = resolveImageUrl(settings.logo_url || '/logo.jpg');
+  const rawLogoSrc = resolveImageUrl(settings.logo_url || '/logo.jpg');
+  const logoSrc = rawLogoSrc === '/logo.jpg' ? '/logo.jpg?v=2' : rawLogoSrc;
   const chatLabel =
     lang === 'th'
       ? settings.contact_button_label || `${t('navChatFallback')} ${settings.contact_handle || ''}`

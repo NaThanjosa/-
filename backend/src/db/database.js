@@ -145,14 +145,14 @@ export async function initDatabase() {
 }
 
 async function seedDefaults() {
-  // 1. Remove legacy 'admin' account if present and seed default admin
-  await dbAdapter.run("DELETE FROM admins WHERE LOWER(username) = 'admin'");
+  // 1. Remove legacy 'admin' / 'admon123' accounts if present and seed default admin
+  await dbAdapter.run("DELETE FROM admins WHERE LOWER(username) IN ('admin', 'admon123')");
   const adminRow = await dbAdapter.get('SELECT COUNT(*) AS count FROM admins');
   if (Number(adminRow?.count || 0) === 0) {
     const envUser = (process.env.ADMIN_DEFAULT_USERNAME || '').trim();
     const envPass = (process.env.ADMIN_DEFAULT_PASSWORD || '').trim();
-    const isLegacyEnv = envUser.toLowerCase() === 'admin';
-    const username = !envUser || isLegacyEnv ? 'admon123' : envUser;
+    const isLegacyEnv = ['admin', 'admon123'].includes(envUser.toLowerCase());
+    const username = !envUser || isLegacyEnv ? 'admin123' : envUser;
     const password = !envPass || isLegacyEnv ? 'admin456' : envPass;
     const hash = bcrypt.hashSync(password, 10);
     await dbAdapter.run('INSERT INTO admins (username, password_hash) VALUES (?, ?)', username, hash);
