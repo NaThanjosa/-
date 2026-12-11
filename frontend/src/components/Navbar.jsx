@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Globe, Check, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MessageCircle, Globe, Check, ChevronDown, ShieldCheck } from 'lucide-react';
 import { LANGUAGES } from '../utils/i18n.js';
 import { resolveImageUrl } from '../api/client.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -118,6 +119,16 @@ export default function Navbar({ settings }) {
               </div>
             )}
           </div>
+
+          {/* Admin Shortcut Button */}
+          <Link
+            to="/admin"
+            title={t('footerAdmin')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-white/25 hover:bg-white/[0.09] hover:text-white sm:px-3"
+          >
+            <ShieldCheck className="theme-accent-text h-3.5 w-3.5 shrink-0" />
+            <span className="hidden sm:inline">{t('footerAdmin')}</span>
+          </Link>
 
           {/* Contact CTA */}
           <a
