@@ -43,7 +43,7 @@ export default function Navbar({ settings }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
         {/* Brand Emblem */}
         <a href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <div className="logo-luxury-frame h-9 w-9 shrink-0 rounded-xl transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10">
+          <div className="logo-luxury-frame h-10 w-10 shrink-0 rounded-xl transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
             <div className="logo-luxury-inner rounded-[10px]">
               <img
                 src={logoSrc}

@@ -385,21 +385,21 @@
   }
 }
 
-@keyframes logoGlossSweep {
+@keyframes logoCornerWhiteSweep {
   0% {
-    transform: translateX(-160%) skewX(-24deg);
+    transform: translate(-115%, -115%) rotate(-45deg);
     opacity: 0;
   }
-  15% {
+  8% {
     opacity: 1;
   }
-  45% {
-    transform: translateX(180%) skewX(-24deg);
+  42% {
+    transform: translate(115%, 115%) rotate(-45deg);
     opacity: 1;
   }
-  50%,
+  48%,
   100% {
-    transform: translateX(180%) skewX(-24deg);
+    transform: translate(115%, 115%) rotate(-45deg);
     opacity: 0;
   }
 }
@@ -422,25 +422,35 @@
   overflow: hidden;
   background: var(--bg-elevated);
   box-shadow:
-    0 0 18px rgba(var(--accent-rgb), 0.28),
-    0 0 32px var(--cta-glow);
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 16px rgba(255, 255, 255, 0.14),
+    0 0 28px rgba(var(--accent-rgb), 0.28);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.logo-luxury-frame:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 0 22px rgba(255, 255, 255, 0.28),
+    0 0 36px rgba(var(--accent-rgb), 0.42);
 }
 
 .logo-luxury-frame::before {
   content: '';
   position: absolute;
-  inset: -60%;
+  inset: -65%;
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    var(--accent-bright) 55deg,
-    var(--accent) 110deg,
-    var(--cta-from) 165deg,
-    transparent 230deg,
-    var(--accent) 310deg,
+    rgba(255, 255, 255, 0.95) 38deg,
+    rgba(255, 255, 255, 0.35) 75deg,
+    var(--accent-bright) 120deg,
+    transparent 185deg,
+    rgba(255, 255, 255, 0.8) 255deg,
+    var(--accent) 300deg,
     transparent 360deg
   );
-  animation: logoBorderSpin 4.2s linear infinite;
+  animation: logoBorderSpin 4.5s linear infinite;
 }
 
 .logo-luxury-inner {
@@ -450,22 +460,53 @@
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--bg-main);
+  background: #050507;
 }
 
-.logo-luxury-inner::after {
+/* Subtle sapphire-glass corner rim highlight */
+.logo-luxury-inner::before {
   content: '';
   position: absolute;
   inset: 0;
-  width: 65%;
+  z-index: 2;
+  border-radius: inherit;
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    rgba(var(--accent-rgb), 0.35),
-    transparent
+    135deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.06) 24%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.1) 100%
   );
-  animation: logoGlossSweep 3.6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* Luxury corner-to-corner pure white diagonal light sweep */
+.logo-luxury-inner::after {
+  content: '';
+  position: absolute;
+  top: -75%;
+  left: -75%;
+  z-index: 3;
+  width: 250%;
+  height: 250%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 36%,
+    rgba(255, 255, 255, 0.12) 42%,
+    rgba(255, 255, 255, 0.52) 47%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(255, 255, 255, 0.48) 53%,
+    rgba(255, 255, 255, 0.1) 57%,
+    transparent 61%,
+    rgba(255, 255, 255, 0.35) 64%,
+    transparent 68%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  filter: blur(0.6px);
+  animation: logoCornerWhiteSweep 3.4s cubic-bezier(0.22, 0.78, 0.28, 1) infinite;
   pointer-events: none;
 }
 
