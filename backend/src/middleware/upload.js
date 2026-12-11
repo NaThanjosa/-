@@ -12,7 +12,11 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 const SUPABASE_STORAGE_BUCKET = (process.env.SUPABASE_STORAGE_BUCKET || 'wanted-uploads').trim();
 
-export const useSupabaseStorage = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+export const useSupabaseStorage = Boolean(
+  SUPABASE_URL.startsWith('https://') &&
+    SUPABASE_URL.includes('.supabase.') &&
+    SUPABASE_SERVICE_ROLE_KEY.length > 20
+);
 const supabaseClient = useSupabaseStorage
   ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
   : null;

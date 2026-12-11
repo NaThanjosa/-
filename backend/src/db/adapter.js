@@ -7,8 +7,27 @@ import pg from 'pg';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
-export const isPostgres = Boolean(DATABASE_URL);
+const RAW_DATABASE_URL = (process.env.DATABASE_URL || '').trim();
+function isValidPostgresUrl(url) {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return (
+      (parsed.protocol === 'postgres:' || parsed.protocol === 'postgresql:') &&
+      Boolean(parsed.hostname) &&
+      parsed.hostname.includes('.')
+    );
+  } catch {
+    return false;
+  }
+}
+
+export const isPostgres = isValidPostgresUrl(RAW_DATABASE_URL);
+const DATABASE_URL = isPostgres ? RAW_DATABASE_URL : '';
+
+if (RAW_DATABASE_URL && !isPostgres) {
+  console.warn('[DB] Ignoring invalid DATABASE_URL; falling back to SQLite');
+}
 
 let pgPool = null;
 let sqliteDb = null;
