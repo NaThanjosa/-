@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Lock, User, ArrowLeft, LogIn, Eye, EyeOff } from 'lucide-react';
 import { api, resolveImageUrl, setAuthToken } from '../api/client.js';
+import { applyTheme } from '../utils/themes.js';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -9,6 +10,8 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [logoUrl, setLogoUrl] = useState('/logo.jpg?v=2');
+  const [shopPrimary, setShopPrimary] = useState('WAnTeD');
+  const [shopAccent, setShopAccent] = useState('SHOP');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -16,9 +19,18 @@ export default function AdminLogin() {
     api
       .getStorefront()
       .then((data) => {
-        if (data.settings?.logo_url) {
-          const resolved = resolveImageUrl(data.settings.logo_url);
+        const s = data.settings || {};
+        if (s.logo_url) {
+          const resolved = resolveImageUrl(s.logo_url);
           setLogoUrl(resolved === '/logo.jpg' ? '/logo.jpg?v=2' : resolved);
+        }
+        const primary = s.shop_name_primary || 'WAnTeD';
+        const accent = s.shop_name_accent || 'SHOP';
+        setShopPrimary(primary);
+        setShopAccent(accent);
+        document.title = `${primary} ADMIN`;
+        if (s.site_theme) {
+          applyTheme(s.site_theme);
         }
       })
       .catch(() => {});
@@ -45,14 +57,16 @@ export default function AdminLogin() {
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="logo-luxury-frame h-16 w-16 rounded-2xl">
             <div className="logo-luxury-inner rounded-[14px]">
-              <img src={logoUrl} alt="WAnTeD SHOP" className="h-full w-full object-cover" />
+              <img src={logoUrl} alt={`${shopPrimary} ${shopAccent}`} className="h-full w-full object-cover" />
             </div>
           </div>
           <h1 className="mt-4 text-2xl font-extrabold tracking-wider">
-            <span className="text-white">WAnTeD</span>{' '}
+            <span className="text-white">{shopPrimary}</span>{' '}
             <span className="brand-text-shimmer">ADMIN</span>
           </h1>
-          <p className="mt-1 text-xs text-zinc-400">ระบบจัดการหลังบ้านร้านเกม WAnTeD SHOP</p>
+          <p className="mt-1 text-xs text-zinc-400">
+            ระบบจัดการหลังบ้านร้านเกม {shopPrimary} {shopAccent}
+          </p>
         </div>
 
         {error && (
@@ -103,7 +117,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 py-3 text-sm font-bold text-zinc-950 shadow-[0_0_24px_rgba(251,191,36,0.25)] transition hover:brightness-110 disabled:opacity-60"
+            className="btn-shimmer theme-cta flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition hover:brightness-110 disabled:opacity-60"
           >
             <LogIn className="h-4 w-4" />
             <span>{loading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบแอดมิน'}</span>

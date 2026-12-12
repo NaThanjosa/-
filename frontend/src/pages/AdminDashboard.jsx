@@ -601,7 +601,8 @@ export default function AdminDashboard() {
         {/* Mobile Header */}
         <header className="flex items-center justify-between border-b border-white/[0.06] bg-[#0D0D11] px-4 py-3 md:hidden">
           <span className="font-extrabold">
-            <span className="text-white">WAnTeD</span> <span className="text-amber-400">ADMIN</span>
+            <span className="text-white">{settings.shop_name_primary || 'WAnTeD'}</span>{' '}
+            <span className="brand-text-shimmer">ADMIN</span>
           </span>
           <div className="flex items-center gap-2">
             <Link to="/" className="rounded-lg bg-white/5 px-2.5 py-1.5 text-xs text-cyan-300">
