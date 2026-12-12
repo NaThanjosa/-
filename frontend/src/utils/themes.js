@@ -28,6 +28,12 @@ export const THEME_PRESETS = [
     name: 'Crimson Inferno',
     subtitle: 'ดำเพลิง · แดงคริมสัน · ส้มไฟ',
     swatches: ['#0D0607', '#F43F5E', '#F97316']
+  },
+  {
+    id: 'rose-gold-noir',
+    name: 'Rose Gold Noir',
+    subtitle: 'ชมพู · ดำ · ทอง · ขาว (เข้ากับโลโก้ใหม่)',
+    swatches: ['#F472B6', '#09070B', '#FBBF24', '#FFFFFF']
   }
 ];
 

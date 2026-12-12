@@ -991,7 +991,7 @@ export default function AdminDashboard() {
                   <span className="text-xs text-zinc-400">กดเลือกแล้วกด "บันทึกการตั้งค่า"</span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {THEME_PRESETS.map((theme) => {
                     const selected = (settings.site_theme || 'obsidian-gold') === theme.id;
                     return (

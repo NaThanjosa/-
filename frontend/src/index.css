@@ -94,6 +94,24 @@
   --orb-2: rgba(249, 115, 22, 0.16);
 }
 
+[data-theme='rose-gold-noir'] {
+  --bg-main: #09070b;
+  --bg-surface: #141017;
+  --bg-elevated: #1e1722;
+  --accent: #f472b6;
+  --accent-bright: #ffffff;
+  --accent-on: #09070b;
+  --accent-rgb: 244, 114, 182;
+  --cta-from: #ec4899;
+  --cta-to: #f59e0b;
+  --cta-glow: rgba(236, 72, 153, 0.42);
+  --badge-discount: #ec4899;
+  --hero-glow-1: rgba(244, 114, 182, 0.22);
+  --hero-glow-2: rgba(251, 191, 36, 0.18);
+  --orb-1: rgba(244, 114, 182, 0.18);
+  --orb-2: rgba(251, 191, 36, 0.16);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
