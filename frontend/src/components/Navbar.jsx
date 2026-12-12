@@ -10,8 +10,8 @@ export default function Navbar({ settings }) {
   const [langOpen, setLangOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const primaryName = settings.shop_name_primary || 'WAnTeD';
-  const accentName = settings.shop_name_accent || 'SHOP';
+  const primaryName = settings.shop_name_primary || 'Game Esy';
+  const accentName = settings.shop_name_accent || 'Shop';
   const rawLogoSrc = resolveImageUrl(settings.logo_url || '/logo.jpg');
   const logoSrc = rawLogoSrc === '/logo.jpg' ? '/logo.jpg?v=2' : rawLogoSrc;
   const chatLabel =

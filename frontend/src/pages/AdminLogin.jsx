@@ -10,8 +10,8 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [logoUrl, setLogoUrl] = useState('/logo.jpg?v=2');
-  const [shopPrimary, setShopPrimary] = useState('WAnTeD');
-  const [shopAccent, setShopAccent] = useState('SHOP');
+  const [shopPrimary, setShopPrimary] = useState('Game Esy');
+  const [shopAccent, setShopAccent] = useState('Shop');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -24,8 +24,8 @@ export default function AdminLogin() {
           const resolved = resolveImageUrl(s.logo_url);
           setLogoUrl(resolved === '/logo.jpg' ? '/logo.jpg?v=2' : resolved);
         }
-        const primary = s.shop_name_primary || 'WAnTeD';
-        const accent = s.shop_name_accent || 'SHOP';
+        const primary = s.shop_name_primary || 'Game Esy';
+        const accent = s.shop_name_accent || 'Shop';
         setShopPrimary(primary);
         setShopAccent(accent);
         document.title = `${primary} ADMIN`;

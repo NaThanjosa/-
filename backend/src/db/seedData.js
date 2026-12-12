@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
-  shop_name_primary: 'WAnTeD',
-  shop_name_accent: 'SHOP',
+  shop_name_primary: 'Game Esy',
+  shop_name_accent: 'Shop',
   logo_url: '/logo.jpg',
   hero_title_primary: 'เกม Steam แท้',
   hero_title_accent: 'ราคาโดนใจ',
@@ -18,12 +18,12 @@ export const DEFAULT_SETTINGS = {
   buy_button_label: 'ทักแชทซื้อ',
   chat_message_template: 'สวัสดีครับ สนใจสั่งซื้อเกม {title} ราคา ฿{price}',
   footer_text:
-    '© WAnTeD SHOP · ทักแชทได้ที่ TikTok @wanted_shop · ไม่ได้เป็นส่วนหนึ่งของ Valve Corporation',
-  announcement_text: 'โปรโมชั่นเปิดร้านใหม่ WAnTeD SHOP ลดสูงสุด 58% · ทักแชทรับเกมแท้ทันที',
+    '© Game Esy Shop · ทักแชทสั่งซื้อได้โดยตรง · ไม่ได้เป็นส่วนหนึ่งของ Valve Corporation',
+  announcement_text: 'โปรโมชั่นเปิดร้านใหม่ Game Esy Shop ลดสูงสุด 58% · ทักแชทรับเกมแท้ทันที',
   monthly_top_title: '5 อันดับเกมขายดีประจำเดือน',
   monthly_top_month: 'ประจำเดือนธันวาคม 2569',
   monthly_top_subtitle: 'อัปเดตอันดับเกมที่ถูกซื้อมากที่สุดใหม่ทุกเดือน',
-  site_theme: 'obsidian-gold'
+  site_theme: 'rose-gold-noir'
 };
 
 export const DEFAULT_CATEGORIES = [
