@@ -4,6 +4,9 @@ import { Lock, User, ArrowLeft, LogIn, Eye, EyeOff } from 'lucide-react';
 import { api, resolveImageUrl, setAuthToken } from '../api/client.js';
 import { applyTheme } from '../utils/themes.js';
 
+const ALLOWED_CHAR_REGEX = /^[\x21-\x7E]*$/;
+const stripDisallowedChars = (value) => value.replace(/[^\x21-\x7E]/g, '');
+
 export default function AdminLogin() {
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
@@ -13,6 +16,7 @@ export default function AdminLogin() {
   const [shopPrimary, setShopPrimary] = useState('Game Esy');
   const [shopAccent, setShopAccent] = useState('Shop');
   const [error, setError] = useState('');
+  const [inputWarning, setInputWarning] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -36,9 +40,24 @@ export default function AdminLogin() {
       .catch(() => {});
   }, []);
 
+  const handleCredentialChange = (setter) => (e) => {
+    const raw = e.target.value;
+    const cleaned = stripDisallowedChars(raw);
+    if (raw !== cleaned) {
+      setInputWarning('กรอกได้เฉพาะภาษาอังกฤษ ตัวเลข และอักษรพิเศษเท่านั้น (กรุณาเปลี่ยนภาษาแป้นพิมพ์)');
+    } else if (inputWarning) {
+      setInputWarning('');
+    }
+    setter(cleaned);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (!ALLOWED_CHAR_REGEX.test(username) || !ALLOWED_CHAR_REGEX.test(password)) {
+      setError('กรอกได้เฉพาะภาษาอังกฤษ ตัวเลข และอักษรพิเศษเท่านั้น');
+      return;
+    }
     setLoading(true);
     try {
       const data = await api.login(username, password);
@@ -75,6 +94,12 @@ export default function AdminLogin() {
           </div>
         )}
 
+        {inputWarning && (
+          <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+            {inputWarning}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1.5 block text-xs font-medium text-zinc-300">ชื่อผู้ใช้</label>
@@ -84,8 +109,10 @@ export default function AdminLogin() {
                 type="text"
                 required
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="ชื่อผู้ใช้แอดมิน"
+                onChange={handleCredentialChange(setUsername)}
+                autoComplete="username"
+                spellCheck={false}
+                placeholder="ชื่อผู้ใช้แอดมิน (A-Z, 0-9, อักษรพิเศษ)"
                 className="w-full rounded-xl border border-white/10 bg-[#09090B] py-2.5 pl-10 pr-4 text-sm text-white outline-none transition focus:border-amber-400/60"
               />
             </div>
@@ -99,7 +126,9 @@ export default function AdminLogin() {
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={handleCredentialChange(setPassword)}
+                autoComplete="current-password"
+                spellCheck={false}
                 placeholder="••••••••"
                 className="w-full rounded-xl border border-white/10 bg-[#09090B] py-2.5 pl-10 pr-11 text-sm text-white outline-none transition focus:border-amber-400/60"
               />
